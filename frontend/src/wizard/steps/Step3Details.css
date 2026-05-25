@@ -1,0 +1,115 @@
+/* Attachment row layout. Three direct children of <li>: dropdown, file,
+ * actions. CSS grid lays them out: dropdown spans the top row at full
+ * width so long option labels don't wrap inside the native popup.
+ */
+
+.asett-attach-list {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.asett-attach-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "dropdown dropdown"
+    "file actions";
+  gap: 10px 16px;
+  padding: 12px 14px;
+  background: #fff;
+  border: 1px solid var(--color-gray-lighter, #d6d7d9);
+  border-radius: 4px;
+}
+
+.asett-attach-row--init,
+.asett-attach-row--has_type {
+  border-color: var(--color-gray-light, #aeb0b5);
+  background: var(--color-gray-lightest, #f9f9f9);
+}
+.asett-attach-row--uploading {
+  border-color: var(--color-primary-alt, #02bfe7);
+  background: #f1faff;
+}
+.asett-attach-row--error {
+  border-color: var(--color-error, #cd2026);
+  background: #fff3f4;
+}
+.asett-attach-row--uploaded {
+  border-color: var(--color-success, #2e8540);
+}
+
+/* Dropdown spans the full top row */
+.asett-attach-row__dropdown {
+  grid-area: dropdown;
+  min-width: 0;
+}
+.asett-attach-row__dropdown .ds-c-dropdown,
+.asett-attach-row__dropdown .ds-c-field {
+  width: 100%;
+  max-width: 100%;
+  margin-top: 0;
+}
+.asett-attach-row__dropdown .ds-c-dropdown select {
+  width: 100%;
+}
+
+.asett-attach-row__file {
+  grid-area: file;
+  word-break: break-word;
+  align-self: center;
+}
+
+.asett-attach-row__actions {
+  grid-area: actions;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  align-self: center;
+}
+
+.asett-attach-row__check {
+  color: var(--color-success, #2e8540);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.asett-attach-row__error {
+  color: var(--color-error-dark, #981b1e);
+  font-size: 0.85rem;
+}
+
+.asett-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.asett-attach-row__actions label.ds-c-button {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+}
+
+@media (max-width: 640px) {
+  .asett-attach-row {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "dropdown"
+      "file"
+      "actions";
+  }
+  .asett-attach-row__actions {
+    align-self: stretch;
+  }
+}

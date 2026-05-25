@@ -1,0 +1,17 @@
+/* ASETT overrides on top of CMSDS Core theme.
+ * Prefer ds-u-* utilities over rules here. Only add when CMSDS doesn't cover.
+ */
+
+/* Skip-link target shouldn't show a focus ring when it's not the user's focus action. */
+main:focus {
+  outline: none;
+}
+
+/* Subtle hover lift on landing cards — pure affordance. */
+.ds-c-card {
+  transition: box-shadow 120ms ease-in-out;
+}
+.ds-c-card:hover,
+.ds-c-card:focus-within {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}

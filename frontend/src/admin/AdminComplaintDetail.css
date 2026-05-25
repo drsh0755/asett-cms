@@ -1,0 +1,123 @@
+/* Detail page layout */
+
+.asett-detail-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--color-gray-lighter, #d6d7d9);
+  margin-bottom: 16px;
+}
+
+.asett-action-panel {
+  background: var(--color-gray-lightest, #f9f9f9);
+  border: 1px solid var(--color-gray-lighter, #d6d7d9);
+  border-radius: 4px;
+  padding: 16px;
+  margin-bottom: 24px;
+}
+
+.asett-action-panel__buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.asett-detail-section {
+  background: #fff;
+  border: 1px solid var(--color-gray-lighter, #d6d7d9);
+  border-radius: 4px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.asett-detail-row {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) 3fr;
+  column-gap: 16px;
+  align-items: start;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--color-gray-lightest, #f1f1f1);
+}
+.asett-detail-row:last-child {
+  border-bottom: none;
+}
+
+.asett-detail-row__label {
+  font-weight: 600;
+  color: var(--color-base, #212121);
+}
+
+.asett-detail-row__value {
+  word-break: break-word;
+}
+
+/* Attachments list: each row has filename + meta on the left and a
+   Download button on the right. Replaces the previous bulleted list. */
+.asett-attach-summary {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.asett-attach-summary__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--color-gray-lightest, #f1f1f1);
+}
+
+.asett-attach-summary__row:last-child {
+  border-bottom: none;
+}
+
+.asett-attach-summary__info {
+  flex: 1;
+  min-width: 0;
+  word-break: break-word;
+}
+
+.asett-history-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.asett-history-list li {
+  padding: 10px 12px;
+  background: var(--color-gray-lightest, #f9f9f9);
+  border-left: 3px solid var(--color-primary, #0071bc);
+  border-radius: 0 4px 4px 0;
+}
+
+.asett-history-list__notes {
+  margin-top: 6px;
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--color-base, #212121);
+}
+
+@media (max-width: 640px) {
+  .asett-detail-row {
+    grid-template-columns: 1fr;
+    row-gap: 2px;
+  }
+  .asett-detail-row__label {
+    margin-top: 6px;
+  }
+
+  /* On narrow screens, stack the attachment info above the button so the
+     filename gets full width and the button doesn't squeeze. */
+  .asett-attach-summary__row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}

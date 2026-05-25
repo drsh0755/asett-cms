@@ -1,0 +1,86 @@
+/* Modal shell — plain semantic, uses CMSDS tokens via CSS vars. */
+
+.asett-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(33, 33, 33, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 16px;
+  /* allow scrolling on small viewports if dialog is tall */
+  overflow-y: auto;
+}
+
+.asett-modal {
+  background: #fff;
+  border-radius: 4px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+  width: 100%;
+  max-width: 480px;
+  max-height: calc(100vh - 32px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.asett-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--color-gray-lighter, #d6d7d9);
+}
+
+.asett-modal__close {
+  background: transparent;
+  border: none;
+  font-size: 1.75rem;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--color-gray, #5b616b);
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+.asett-modal__close:hover {
+  background: var(--color-gray-lightest, #f1f1f1);
+  color: var(--color-base, #212121);
+}
+.asett-modal__close:focus-visible {
+  outline: 2px solid var(--color-primary, #0071bc);
+  outline-offset: 2px;
+}
+
+.asett-modal__body {
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.asett-modal__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-gray-lighter, #d6d7d9);
+}
+
+/* Inline link-style button for "Resend code" / "Change email". */
+.asett-linkbtn {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--color-primary, #0071bc);
+  text-decoration: underline;
+  cursor: pointer;
+  font: inherit;
+}
+.asett-linkbtn:hover {
+  color: var(--color-primary-darker, #205493);
+}
+.asett-linkbtn:disabled {
+  color: var(--color-gray, #5b616b);
+  cursor: not-allowed;
+  text-decoration: none;
+}

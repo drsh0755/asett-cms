@@ -1,0 +1,53 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: asett-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword_change_me
+      MYSQL_DATABASE: asett_db
+      MYSQL_USER: asett_user
+      MYSQL_PASSWORD: asett_password_change_me
+    ports:
+      - "3306:3306"
+    volumes:
+      - asett_data:/var/lib/mysql
+      - ./database/init:/docker-entrypoint-initdb.d
+    command:
+      - --default-authentication-plugin=mysql_native_password
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-prootpassword_change_me"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin:latest
+    platform: linux/amd64
+    container_name: asett-phpmyadmin
+    restart: unless-stopped
+    environment:
+      PMA_HOST: mysql
+      PMA_PORT: 3306
+      PMA_USER: asett_user
+      PMA_PASSWORD: asett_password_change_me
+      UPLOAD_LIMIT: 100M
+    ports:
+      - "8080:80"
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  mailhog:
+    image: mailhog/mailhog:latest
+    container_name: asett-mailhog
+    restart: unless-stopped
+    ports:
+      - "1025:1025"   # SMTP — your app sends emails here
+      - "8025:8025"   # Web UI — you browse the captured inbox here
+
+volumes:
+  asett_data:
+    name: asett_mysql_data

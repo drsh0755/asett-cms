@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Your ASETT verification code</title>
+</head>
+<body style="font-family: Arial, sans-serif; max-width: 600px; margin: 40px auto; padding: 20px; color: #333;">
+
+  <h2 style="color: #1a4480;">Hi {{ first_name }},</h2>
+
+  <p>To complete your sign-in, enter the verification code below in your browser.</p>
+
+  <!-- 6-digit code -->
+  <p style="font-size: 32px; font-weight: bold; letter-spacing: 6px;
+            color: #1a4480; background: #f4f6fa; padding: 20px;
+            text-align: center; border-radius: 8px; margin: 20px 0;">
+    {{ code }}
+  </p>
+
+  <p style="color: #666; font-size: 14px; margin-top: 30px;">
+    This code expires in {{ expiry_minutes }} minutes and can only be used once.
+    If you didn't try to sign in, change your password immediately.
+  </p>
+
+  <hr style="border: none; border-top: 1px solid #eee; margin: 30px 0;">
+  <p style="color: #999; font-size: 12px;">
+    {{ app_name }} — Administrative Simplification Enforcement and Testing Tool
+  </p>
+</body>
+</html>
